@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soporte de Informática 2do H - Colegio Sagrado Corazón</title>
+    <!-- Tailwind CSS para diseño fluido y elegante -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons para iconos vectoriales interactivos -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Marked.js para renderizado ágil de Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Barra de scroll personalizada */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.2);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.4);
+        }
+        .glass-panel {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        /* Animación shimmer para estados de carga */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .shimmer-bg {
+            background: linear-gradient(90deg, #0f172a 25%, #1e293b 50%, #0f172a 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite linear;
+        }
+        /* Estilos optimizados para código y formato en tareas */
+        .markdown-content pre {
+            background-color: #020617;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+            margin: 0.75rem 0;
+            border: 1px solid #1e293b;
+        }
+        .markdown-content code {
+            font-family: monospace;
+            font-size: 0.875rem;
+            color: #f43f5e;
+            background-color: rgba(244, 63, 94, 0.1);
+            padding: 0.125rem 0.25rem;
+            border-radius: 0.25rem;
+        }
+        .markdown-content pre code {
+            color: #f1f5f9;
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+        }
+        .markdown-content p {
+            margin-bottom: 0.85rem;
+            line-height: 1.65;
+        }
+        .markdown-content p:last-child {
+            margin-bottom: 0;
+        }
+        .markdown-content ul, .markdown-content ol {
+            margin-left: 1.75rem;
+            margin-bottom: 0.85rem;
+            list-style-type: disc;
+        }
+        .markdown-content ol {
+            list-style-type: decimal;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            500: '#0056b3', // Azul Colegio Sagrado Corazón
+                            600: '#004085',
+                            700: '#002d5e',
+                            900: '#001938',
+                        },
+                        accent: {
+                            500: '#d4af37', // Dorado / Oro
+                            600: '#b8942e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+    <!-- Contenedor Principal -->
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- SIDEBAR DE NAVEGACIÓN -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-80 bg-slate-100 dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+            
+            <!-- Cabecera del Sidebar con Marca del Colegio -->
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div class="w-9 h-9 rounded-lg bg-blue-900 flex items-center justify-center text-accent-500 shadow-md shadow-blue-900/30">
+                            <i data-lucide="graduation-cap" class="w-5.5 h-5.5"></i>
+                        </div>
+                        <div>
+                            <span class="font-bold text-sm tracking-tight text-blue-900 dark:text-blue-100 block">Sagrado Corazón</span>
+                            <span class="text-[11px] font-semibold text-amber-500 dark:text-accent-500 uppercase tracking-wider block -mt-1">Paralelo 2do "H"</span>
+                        </div>
+                    </div>
+                    <button onclick="toggleSidebar()" class="lg:hidden p-1.5 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="mt-2 text-center py-1 rounded bg-blue-900/10 dark:bg-blue-950/40 border border-blue-900/20 dark:border-blue-800/30">
+                    <span class="text-[10px] font-bold text-blue-800 dark:text-blue-300">Asistente de Informática & Tareas</span>
+                </div>
+            </div>
+
+            <!-- Ajustes de API / Configuración Integrada -->
+            <div class="p-3 border-b border-slate-200 dark:border-slate-800">
+                <details class="group bg-white dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <summary class="flex justify-between items-center p-3 cursor-pointer select-none font-medium text-xs text-slate-500 dark:text-slate-400">
+                        <span>Configuración de API (Opcional)</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <div class="p-3 pt-0 border-t border-slate-100 dark:border-slate-800/50 space-y-2">
+                        <p class="text-[10px] text-slate-400 leading-relaxed">Este asistente utiliza el modelo inteligente Gemini 3 Flash. Si la cuota general está llena, puedes registrar tu propia clave de Google AI Studio aquí:</p>
+                        <div class="relative">
+                            <input type="password" id="customApiKey" placeholder="TU_GEMINI_API_KEY" class="w-full pl-8 pr-2 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-amber-500 transition-all">
+                            <i data-lucide="key" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5"></i>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Contenido del Sidebar: Lista de Tutores -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-5">
+                
+                <div>
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2.5">Tutores Temáticos</h3>
+                    <div class="space-y-2" id="personaList">
+                        <!-- Cargados mediante Javascript -->
+                    </div>
+                </div>
+
+                <!-- Parámetros Avanzados -->
+                <div>
+                    <details class="group bg-white dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden" id="customPromptSettings">
+                        <summary class="flex justify-between items-center p-3 cursor-pointer select-none font-medium text-xs text-slate-400 uppercase tracking-wider">
+                            <span>Ajustar Prompt</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-open:rotate-180"></i>
+                        </summary>
+                        <div class="p-3 pt-1 border-t border-slate-100 dark:border-slate-800/50 space-y-3">
+                            <div>
+                                <label class="block text-[11px] font-medium text-slate-400 mb-1">Nombre del Tutor</label>
+                                <input type="text" id="customPersonaName" value="Mi Tutor Sagrado" class="w-full px-2 py-1.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-medium text-slate-400 mb-1">Instrucciones de Respuesta</label>
+                                <textarea id="customSystemPrompt" rows="4" class="w-full p-2 text-xs rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-amber-500 resize-none">Eres un experto docente de informática del Colegio Sagrado Corazón para el nivel de Segundo de Bachillerato...</textarea>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] font-medium text-slate-400 mb-1">
+                                    <span>Nivel de Creatividad</span>
+                                    <span id="tempValue">0.6</span>
+                                </div>
+                                <input type="range" id="temperature" min="0" max="1" step="0.1" value="0.6" oninput="document.getElementById('tempValue').textContent = this.value" class="w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                            </div>
+                            <button onclick="applyCustomSettings()" class="w-full py-1.5 bg-blue-900 hover:bg-blue-800 text-amber-500 dark:text-white rounded font-bold text-xs transition-colors">Guardar Configuración</button>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Configuración de Síntesis de Voz (Lectura de guías) -->
+                <div>
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Sintetizador de Voz (TTS)</h3>
+                    <div class="bg-white dark:bg-slate-950 p-3 rounded-lg border border-slate-200 dark:border-slate-800 space-y-2">
+                        <label class="block text-[11px] text-slate-400">Voz del Explicador</label>
+                        <select id="voiceSelect" class="w-full p-1.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded focus:outline-none focus:ring-1 focus:ring-amber-500">
+                            <option value="Zephyr" selected>Zephyr (Docente Dinámico)</option>
+                            <option value="Kore">Kore (Voz Formal / Firme)</option>
+                            <option value="Puck">Puck (Alegre y Rápido)</option>
+                            <option value="Leda">Leda (Explicaciones Suaves)</option>
+                            <option value="Fenrir">Fenrir (Entusiasta de Tecnología)</option>
+                            <option value="Gacrux">Gacrux (Profesor Senior)</option>
+                        </select>
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" id="autoSpeech" class="rounded text-amber-500 focus:ring-amber-400 w-3.5 h-3.5">
+                            <label for="autoSpeech" class="text-[11px] text-slate-400 select-none">Leer respuestas automáticamente</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historial de Hilos/Consultas de Tareas -->
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Historial de Consultas</h3>
+                        <button onclick="clearHistory()" class="text-[10px] text-rose-500 hover:text-rose-400 flex items-center gap-1">
+                            <i data-lucide="trash-2" class="w-3 h-3"></i> Limpiar Todo
+                        </button>
+                    </div>
+                    <div class="space-y-1.5" id="conversationList">
+                        <!-- Historial dinámico -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer del Sidebar -->
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg" title="Cambiar Tema de Interfaz">
+                        <i data-lucide="sun" class="w-5 h-5 block dark:hidden"></i>
+                        <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+                    </button>
+                    <span class="text-xs text-slate-400">2do H • Informática</span>
+                </div>
+                <button onclick="exportChat()" class="text-xs flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-200 dark:bg-slate-800 hover:bg-blue-900 hover:text-white rounded-md transition-colors font-medium">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Exportar
+                </button>
+            </div>
+        </aside>
+
+        <!-- ÁREA CENTRAL DE DIÁLOGO -->
+        <main class="flex-1 flex flex-col min-w-0 lg:ml-88 transition-all duration-300 relative lg:pl-80 h-full">
+            
+            <!-- Overlay móvil -->
+            <div id="sidebarOverlay" onclick="toggleSidebar()" class="hidden fixed inset-0 z-30 bg-black/50 backdrop-blur-sm lg:hidden"></div>
+
+            <!-- Cabecera Superior -->
+            <header class="h-16 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-4 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md sticky top-0 z-10">
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleSidebar()" class="p-2 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg lg:hidden">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div class="flex items-center gap-2.5">
+                        <div class="relative">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-900 to-indigo-950 flex items-center justify-center text-amber-500 font-bold shadow-md" id="headerAvatar">
+                                🏫
+                            </div>
+                            <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white dark:border-slate-950 rounded-full"></span>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-sm tracking-wide text-blue-900 dark:text-blue-100" id="headerBotName">Tutor de Informática 2do H</h2>
+                            <p class="text-[10px] text-slate-400 flex items-center gap-1">
+                                <span class="inline-block w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                                Colegio Sagrado Corazón | Soporte Académico Activo
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón de Nuevo Hilo de Estudio -->
+                <div class="flex items-center gap-1.5">
+                    <button onclick="newConversation()" class="p-2 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 rounded-lg transition-all duration-200 flex items-center gap-1 text-xs font-semibold" title="Comenzar Nueva Consulta de Tarea">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Nueva Consulta
+                    </button>
+                </div>
+            </header>
+
+            <!-- Alimentación del Chat (Burbujas) -->
+            <div id="chatFeed" class="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50/50 dark:bg-slate-950/30">
+                <!-- Se llena dinámicamente -->
+            </div>
+
+            <!-- Formulario de Entrada y Herramientas -->
+            <footer class="p-4 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 relative">
+                
+                <!-- Carrusel de Preguntas Típicas / Prompts de Ayuda -->
+                <div class="flex gap-2 overflow-x-auto pb-3 -mt-2 mb-2 no-scrollbar whitespace-nowrap" id="helperPrompts">
+                    <!-- Dinámico según bot seleccionado -->
+                </div>
+
+                <!-- Entrada de chat con diseño mejorado -->
+                <div class="max-w-4xl mx-auto space-y-3">
+                    
+                    <div class="relative flex items-end gap-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-1.5 focus-within:ring-2 focus-within:ring-amber-500 transition-all shadow-sm">
+                        
+                        <!-- Botón para modo Ilustrador / Diagramas -->
+                        <button onclick="toggleImageMode()" id="imageModeBtn" class="p-2.5 rounded-xl text-slate-400 hover:text-amber-500 hover:bg-amber-500/10 transition-all flex-shrink-0 relative" title="Generar Esquema o Imagen Explicativa (Imagen 4)">
+                            <i data-lucide="image" class="w-5 h-5"></i>
+                            <span class="absolute top-1 right-1 w-2 h-2 bg-amber-500 rounded-full hidden" id="imageIndicator"></span>
+                        </button>
+
+                        <!-- Entrada de Texto Principal -->
+                        <textarea id="chatInput" rows="1" placeholder="Describe tu tarea, pega el enunciado o pide un ejemplo de código..." class="flex-1 bg-transparent border-0 focus:outline-none focus:ring-0 text-sm max-h-36 resize-none py-2 px-1 text-slate-800 dark:text-slate-100 placeholder-slate-400" oninput="autoExpandTextarea(this)"></textarea>
+
+                        <!-- Transcriptor de voz a texto (STT) -->
+                        <button onclick="toggleSpeechToText()" id="micBtn" class="p-2.5 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-all flex-shrink-0" title="Preguntar por Voz">
+                            <i data-lucide="mic" class="w-5 h-5"></i>
+                        </button>
+
+                        <!-- Enviar Mensaje -->
+                        <button onclick="handleSendMessage()" class="p-2.5 bg-blue-900 hover:bg-blue-800 text-white rounded-xl transition-all shadow-md flex-shrink-0" id="sendBtn">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Indicadores de pie de entrada -->
+                    <div class="flex justify-between items-center px-1">
+                        <div class="text-[11px] text-slate-400 flex items-center gap-1.5">
+                            <span id="modeBadge" class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-medium border border-slate-200 dark:border-slate-800">Modo Tareas / Explicar</span>
+                            <span class="hidden md:inline">• Enter envía, Shift+Enter para nueva línea</span>
+                        </div>
+                        <div class="flex items-center gap-1 text-[11px] text-slate-400 cursor-pointer hover:text-amber-500 transition-colors" onclick="focusApiKey()">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-500"></i> Servidor Sagrado Corazón Conectado
+                        </div>
+                    </div>
+
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Contenedor para Notificaciones flotantes -->
+    <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+    <script>
+        
+        // Base de Datos de Bot Personas específicos para la Informática de 2do H del Colegio Sagrado Corazón
+        const botPersonas = {
+            general: {
+                id: 'general',
+                name: 'Tutor de Informática 2do H',
+                avatar: '🏫',
+                color: 'from-blue-900 to-indigo-950',
+                systemPrompt: 'Eres el Tutor Oficial de Informática de la Inteligencia Artificial del Colegio Sagrado Corazón, específicamente programado para ayudar a los estudiantes de 2do H de bachillerato en sus tareas de informática. Explica los conceptos de manera sumamente clara, estructurando los pasos y proporcionando ejemplos bien detallados. Tu tono es motivador, pedagógico, respetuoso y utiliza modismos del ambiente estudiantil ecuatoriano de bachillerato si es prudente. Utiliza formato markdown con tablas de comparación, viñetas y bloques de código cuando sea necesario.',
+                suggestions: ['Explícame qué es una variable y una constante', 'Haz un ejemplo de pseudocódigo en PSeInt', '¿Cómo se estructuran los servicios de red?', 'Cuáles son las funciones principales del sistema operativo']
+            },
+            coder: {
+                id: 'coder',
+                name: 'Mentor de Lógica y Programación',
+                avatar: '💻',
+                color: 'from-blue-700 to-indigo-900',
+                systemPrompt: 'Eres el Mentor de Lógica de Programación para 2do H de Informática del Colegio Sagrado Corazón. Eres experto en programación básica, diagramas de flujo, pseudocódigo (PSeInt), Python, C++ y desarrollo web básico (HTML, CSS, JS). Proporciona siempre el código limpio, estructurado y sumamente comentado línea por línea en español para que los estudiantes entiendan la lógica lógica detrás del algoritmo. No resuelvas la tarea directamente sin explicar la teoría de los condicionales, bucles o estructuras que se usen.',
+                suggestions: ['Algoritmo para calcular el promedio de notas de 2do H', 'Código Python para saber si un número es par o impar', 'Cómo hacer una estructura condicional IF-ELSE', 'Explica qué es un ciclo FOR con un ejemplo práctico']
+            },
+            ofimatica: {
+                id: 'ofimatica',
+                name: 'Gurú de Excel y Bases de Datos',
+                avatar: '📊',
+                color: 'from-emerald-700 to-teal-900',
+                systemPrompt: 'Eres el Experto de Ofimática y Bases de Datos para las tareas de 2do H del Colegio Sagrado Corazón. Conoces todo sobre herramientas como Microsoft Excel, Access, fórmulas complejas, tablas dinámicas y bases de datos relacionales (tablas, claves primarias, relaciones y consultas SQL simples). Explica los pasos metodológicamente para que el alumno pueda replicarlos de forma idéntica en su computadora.',
+                suggestions: ['Fórmula de Excel con la función SI anidada para calificaciones', 'Cómo relacionar dos tablas en Microsoft Access', 'Explica qué es una llave primaria y foránea', 'Haz una guía rápida para crear una tabla dinámica']
+            },
+            hardware: {
+                id: 'hardware',
+                name: 'Técnico de Redes y Sistemas',
+                avatar: '🔌',
+                color: 'from-amber-600 to-amber-800',
+                systemPrompt: 'Eres el Especialista de Soporte de Redes, Ensamblaje de Computadores y Sistemas Operativos para el paralelo 2do H del Colegio Sagrado Corazón. Explica la arquitectura de una computadora (CPU, RAM, Disco Duro, Placa Madre), el mantenimiento preventivo y de software, conceptos de red informática (LAN, WAN, direccionamiento IP, cables de red, topologías). Explica de forma visual utilizando esquemas de texto explicativos.',
+                suggestions: ['Cuáles son los componentes de una dirección IP', 'Diferencias entre memoria RAM y almacenamiento ROM', 'Cómo hacer mantenimiento preventivo al ventilador de la PC', 'Dibuja con símbolos una topología de red en estrella']
+            },
+            custom: {
+                id: 'custom',
+                name: 'Mi Tutor Personalizado',
+                avatar: '🎓',
+                color: 'from-slate-700 to-slate-900',
+                systemPrompt: 'Eres un tutor personalizado de informática para 2do H. Adáptate al prompt ingresado por el estudiante.',
+                suggestions: ['¿Cómo modifico el sistema?', 'Dime un dato interesante de informática']
+            }
+        };
+
+        // Estado de la Aplicación
+        let currentPersona = 'general';
+        let conversationId = 'default';
+        let conversationHistory = {}; // Clave: ID Conversación, Valor: Mensajes
+        let isImageMode = false;
+        let isSpeechListening = false;
+        let recognition = null;
+
+        // Carga inicial
+        window.onload = function() {
+            loadFromLocalStorage();
+            initializePersonasUI();
+            switchPersona('general');
+            lucide.createIcons();
+            initSpeechRecognition();
+            
+            // Mensaje inicial de bienvenida personalizado al 2do H
+            if (!conversationHistory[conversationId] || conversationHistory[conversationId].length === 0) {
+                conversationHistory[conversationId] = [];
+                sendSystemWelcomeMessage();
+            } else {
+                renderChatFeed();
+            }
+        };
+
+        // UI de los personajes
+        function initializePersonasUI() {
+            const listContainer = document.getElementById('personaList');
+            listContainer.innerHTML = '';
+            
+            Object.values(botPersonas).forEach(persona => {
+                const isActive = (persona.id === currentPersona);
+                const button = document.createElement('button');
+                button.id = `btn-persona-${persona.id}`;
+                button.onclick = () => switchPersona(persona.id);
+                button.className = `w-full flex items-center gap-3 p-3 rounded-xl border text-left transition-all ${
+                    isActive 
+                        ? 'bg-white dark:bg-slate-950 border-amber-500 shadow-md shadow-amber-500/10' 
+                        : 'bg-transparent border-slate-200/60 dark:border-slate-800 hover:bg-white dark:hover:bg-slate-950/40'
+                }`;
+                
+                button.innerHTML = `
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-tr ${persona.color} flex items-center justify-center text-white text-lg flex-shrink-0">
+                        ${persona.avatar}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="font-bold text-xs text-slate-800 dark:text-slate-100">${persona.name}</div>
+                        <div class="text-[10px] text-slate-400 truncate">${persona.id === 'custom' ? 'Configurado por ti' : persona.systemPrompt.slice(0, 45) + '...'}</div>
+                    </div>
+                `;
+                listContainer.appendChild(button);
+            });
+        }
+
+        // Cambio de tutor activo
+        function switchPersona(personaId) {
+            currentPersona = personaId;
+            const bot = botPersonas[personaId];
+            
+            // Marcar activo en UI
+            Object.keys(botPersonas).forEach(id => {
+                const el = document.getElementById(`btn-persona-${id}`);
+                if (el) {
+                    if (id === personaId) {
+                        el.className = `w-full flex items-center gap-3 p-3 rounded-xl border text-left transition-all bg-white dark:bg-slate-950 border-amber-500 shadow-md shadow-amber-500/10`;
+                    } else {
+                        el.className = `w-full flex items-center gap-3 p-3 rounded-xl border text-left transition-all bg-transparent border-slate-200/60 dark:border-slate-800 hover:bg-white dark:hover:bg-slate-950/40`;
+                    }
+                }
+            });
+
+            // Actualizar cabecera central
+            document.getElementById('headerBotName').textContent = bot.name;
+            const avatar = document.getElementById('headerAvatar');
+            avatar.textContent = bot.avatar;
+            avatar.className = `w-10 h-10 rounded-full bg-gradient-to-tr ${bot.color} flex items-center justify-center text-white text-lg font-bold shadow-md`;
+
+            // Cargar sugerencias al carrusel inferior
+            const suggestionsContainer = document.getElementById('helperPrompts');
+            suggestionsContainer.innerHTML = '';
+            bot.suggestions.forEach(phrase => {
+                const chip = document.createElement('button');
+                chip.onclick = () => {
+                    document.getElementById('chatInput').value = phrase;
+                    document.getElementById('chatInput').focus();
+                };
+                chip.className = 'px-3 py-1.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 rounded-xl text-xs hover:border-amber-500 hover:bg-amber-500/10 transition-all font-medium whitespace-nowrap';
+                chip.textContent = phrase;
+                suggestionsContainer.appendChild(chip);
+            });
+
+            // Llenar panel de ajustes custom
+            document.getElementById('customPersonaName').value = bot.name;
+            document.getElementById('customSystemPrompt').value = bot.systemPrompt;
+        }
+
+        // Clave de API manual de respaldo
+        function getApiKey() {
+            return document.getElementById('customApiKey').value.trim() || ""; 
+        }
+
+        // Algoritmo de reintento exponencial
+        async function fetchWithBackoff(url, payload, retries = 3, delay = 1000) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    if (response.ok) return await response.json();
+                    
+                    if (response.status === 429) {
+                        console.warn(`Servicio saturado. Reintentando en ${delay}ms...`);
+                    } else {
+                        const errText = await response.text();
+                        throw new Error(`Error API (${response.status}): ${errText}`);
+                    }
+                } catch (e) {
+                    if (i === retries - 1) throw e;
+                }
+                await new Promise(res => setTimeout(res, delay));
+                delay *= 2; 
+            }
+        }
+
+        // Ejecutar envío de mensaje
+        async function handleSendMessage() {
+            const inputEl = document.getElementById('chatInput');
+            const promptText = inputEl.value.trim();
+            if (!promptText) return;
+
+            inputEl.value = '';
+            inputEl.style.height = 'auto';
+
+            // Si está activo el modo dibujo para diagramas / esquemas
+            if (isImageMode) {
+                await executeImageGeneration(promptText);
+                return;
+            }
+
+            appendMessage('user', promptText);
+
+            const placeholderId = 'temp-' + Date.now();
+            appendPlaceholderMessage(placeholderId, "Consultando guías de informática del Sagrado Corazón...");
+
+            try {
+                const payloadHistory = conversationHistory[conversationId]
+                    .filter(msg => msg.role !== 'system') 
+                    .slice(-16) 
+                    .map(msg => ({
+                        role: msg.role === 'user' ? 'user' : 'model',
+                        parts: [{ text: msg.content }]
+                    }));
+
+                const apiKey = getApiKey();
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                
+                const systemPrompt = botPersonas[currentPersona].systemPrompt;
+                
+                const payload = {
+                    contents: payloadHistory,
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    }
+                };
+
+                const data = await fetchWithBackoff(apiUrl, payload);
+                const candidate = data.candidates?.[0];
+                
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const rawReply = candidate.content.parts[0].text;
+                    
+                    removeMessage(placeholderId);
+                    appendMessage('bot', rawReply);
+                    
+                    if (document.getElementById('autoSpeech').checked) {
+                        speakText(rawReply);
+                    }
+                } else {
+                    throw new Error("Respuesta inválida del motor generativo.");
+                }
+            } catch (error) {
+                console.error(error);
+                removeMessage(placeholderId);
+                appendMessage('system', `Error al conectar con la red: ${error.message}`);
+                showToast("Fallo de red o API Key sin configurar/inválida", "error");
+            }
+        }
+
+        // Generar esquemas de hardware o diagramas con Imagen 4
+        async function executeImageGeneration(promptText) {
+            appendMessage('user', `🎨 Generando esquema para: "${promptText}"`);
+            
+            const placeholderId = 'temp-' + Date.now();
+            appendPlaceholderMessage(placeholderId, "Generando representación gráfica del hardware/concepto...");
+
+            try {
+                const apiKey = getApiKey();
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+                
+                const payload = {
+                    instances: { prompt: promptText + ", educational infographic style, clear diagram" },
+                    parameters: { "sampleCount": 1 }
+                };
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                
+                if (result.predictions && result.predictions.length > 0 && result.predictions[0].bytesBase64Encoded) {
+                    const imageUrl = `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+                    
+                    removeMessage(placeholderId);
+                    appendImageMessage('bot', imageUrl, promptText);
+                    showToast("Esquema generado exitosamente", "success");
+                } else {
+                    throw new Error("No se pudo estructurar el gráfico. Cuota excedida o contenido inapropiado.");
+                }
+            } catch (error) {
+                console.error(error);
+                removeMessage(placeholderId);
+                appendMessage('system', `No se pudo generar la imagen del hardware: ${error.message}`);
+                showToast("Fallo al dibujar esquema", "error");
+            }
+        }
+
+        // Síntesis de voz con PCM en la nube o local de respaldo
+        async function speakText(textToSay, buttonEl = null) {
+            if (buttonEl) {
+                buttonEl.classList.add('animate-pulse', 'text-amber-500');
+            }
+            
+            showToast("Sintetizando voz pedagógica...", "info");
+
+            try {
+                const selectedVoice = document.getElementById('voiceSelect').value;
+                const apiKey = getApiKey();
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{
+                        parts: [{ text: textToSay }]
+                    }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                            voiceConfig: {
+                                prebuiltVoiceConfig: { voiceName: selectedVoice }
+                            }
+                        }
+                    },
+                    model: "gemini-2.5-flash-preview-tts"
+                };
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                    const sampleRate = parseInt(mimeType.match(/rate=(\d+)/)?.[1] || "24000", 10);
+                    const pcmData = base64ToArrayBuffer(audioData);
+                    const pcm16 = new Int16Array(pcmData);
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+                    
+                    const audio = new Audio(audioUrl);
+                    audio.play();
+                    
+                    showToast("Explicando por voz de alta definición", "success");
+                } else {
+                    throw new Error("Explicador de voz ocupado.");
+                }
+            } catch (err) {
+                console.error(err);
+                showToast("Explicador web no disponible. Usando voz local del sistema.", "warning");
+                // Respaldo de navegador local en español
+                const utterance = new SpeechSynthesisUtterance(textToSay);
+                utterance.lang = 'es-ES';
+                window.speechSynthesis.speak(utterance);
+            } finally {
+                if (buttonEl) {
+                    buttonEl.classList.remove('animate-pulse', 'text-amber-500');
+                }
+            }
+        }
+
+        // Transformación base64
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        // Construcción de contenedor WAV manual
+        function pcmToWav(pcm16, sampleRate) {
+            const buffer = new ArrayBuffer(44 + pcm16.length * 2);
+            const view = new DataView(buffer);
+            
+            view.setUint32(0, 0x46464952, true); // "RIFF"
+            view.setUint32(4, 36 + pcm16.length * 2, true);
+            view.setUint32(8, 0x45564157, true); // "WAVE"
+            view.setUint32(12, 0x20746d66, true); // "fmt "
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true); // PCM
+            view.setUint16(22, 1, true); // Mono
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            view.setUint32(36, 0x61746164, true); // "data"
+            view.setUint32(40, pcm16.length * 2, true);
+
+            let offset = 44;
+            for (let i = 0; i < pcm16.length; i++, offset += 2) {
+                view.setInt16(offset, pcm16[i], true);
+            }
+            
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        // Añadir textos al historial
+        function appendMessage(role, content) {
+            if (!conversationHistory[conversationId]) {
+                conversationHistory[conversationId] = [];
+            }
+            const msgObj = { id: 'msg-' + Date.now(), role, content, type: 'text' };
+            conversationHistory[conversationId].push(msgObj);
+            
+            renderChatFeed();
+            saveToLocalStorage();
+        }
+
+        // Añadir imágenes explicativas
+        function appendImageMessage(role, url, prompt) {
+            if (!conversationHistory[conversationId]) {
+                conversationHistory[conversationId] = [];
+            }
+            const msgObj = { id: 'msg-' + Date.now(), role, content: url, prompt: prompt, type: 'image' };
+            conversationHistory[conversationId].push(msgObj);
+            
+            renderChatFeed();
+            saveToLocalStorage();
+        }
+
+        // Burbuja de espera interactiva
+        function appendPlaceholderMessage(id, text = "Estructurando pasos lógicos...") {
+            const feed = document.getElementById('chatFeed');
+            const row = document.createElement('div');
+            row.id = id;
+            row.className = 'flex items-start gap-3.5 max-w-2xl';
+            
+            row.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-sm flex-shrink-0 animate-bounce">
+                    🎓
+                </div>
+                <div class="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl shadow-sm">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="font-bold text-xs text-slate-400">Tutor de Informática</span>
+                        <span class="inline-block w-1.5 h-1.5 bg-amber-500 rounded-full animate-ping"></span>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-xs text-slate-400 font-medium italic">${text}</p>
+                        <div class="h-2 w-full rounded shimmer-bg"></div>
+                        <div class="h-2 w-5/6 rounded shimmer-bg"></div>
+                    </div>
+                </div>
+            `;
+            feed.appendChild(row);
+            scrollChatToBottom();
+        }
+
+        // Remover burbuja de carga
+        function removeMessage(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        // Renderizado del Feed de Conversaciones
+        function renderChatFeed() {
+            const feed = document.getElementById('chatFeed');
+            feed.innerHTML = '';
+            
+            const currentList = conversationHistory[conversationId] || [];
+            
+            currentList.forEach(msg => {
+                const row = document.createElement('div');
+                const isUser = msg.role === 'user';
+                const isSystem = msg.role === 'system';
+                
+                if (isSystem) {
+                    row.className = 'flex justify-center p-2';
+                    row.innerHTML = `
+                        <div class="px-3 py-1 bg-amber-500/10 border border-amber-500/20 text-amber-500 rounded-full text-[10px] font-medium tracking-wide flex items-center gap-1.5 shadow-sm">
+                            <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> ${msg.content}
+                        </div>
+                    `;
+                    feed.appendChild(row);
+                    return;
+                }
+
+                row.className = `flex items-start gap-3.5 max-w-3xl ${isUser ? 'ml-auto flex-row-reverse' : 'mr-auto'}`;
+                
+                let avatarSymbol = isUser ? '👤' : botPersonas[currentPersona].avatar;
+                let avatarBg = isUser ? 'bg-blue-900 text-white' : `bg-gradient-to-tr ${botPersonas[currentPersona].color} text-white`;
+                let bubbleBg = isUser ? 'bg-blue-900 text-white border-transparent' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100';
+                
+                let contentHTML = '';
+                if (msg.type === 'image') {
+                    contentHTML = `
+                        <div class="space-y-2">
+                            <div class="relative group rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-950">
+                                <img src="${msg.content}" alt="Esquema Educativo" class="w-full max-h-96 object-contain hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=Esquema+no+disponible'">
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed italic">"${msg.prompt}"</p>
+                            <div class="flex items-center gap-2">
+                                <a href="${msg.content}" download="esquema-2doH-sagrado.png" class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Descargar Esquema
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    const parsedMarkdown = marked.parse(msg.content);
+                    contentHTML = `
+                        <div class="markdown-content text-sm prose dark:prose-invert">
+                            ${parsedMarkdown}
+                        </div>
+                    `;
+                }
+
+                row.innerHTML = `
+                    <div class="w-9 h-9 rounded-full ${avatarBg} flex items-center justify-center text-sm shadow-sm flex-shrink-0 select-none">
+                        ${avatarSymbol}
+                    </div>
+                    <div class="flex-1 ${bubbleBg} border p-4 rounded-2xl shadow-sm relative group/message max-w-[85vw] md:max-w-lg lg:max-w-xl xl:max-w-2xl overflow-hidden">
+                        ${contentHTML}
+                        
+                        <!-- Panel de Copiado y TTS rápido -->
+                        <div class="absolute right-2 top-2 opacity-0 group-hover/message:opacity-100 transition-opacity flex items-center gap-1 bg-white/90 dark:bg-slate-950/90 backdrop-blur border border-slate-200 dark:border-slate-800 p-1 rounded-lg shadow-md">
+                            ${!isUser && msg.type !== 'image' ? `
+                                <button onclick="speakText(decodeURIComponent('${encodeURIComponent(msg.content)}'), this)" class="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-500 hover:text-amber-500 transition-all" title="Escuchar Explicación (TTS)">
+                                    <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            ` : ''}
+                            <button onclick="copyToClipboard(decodeURIComponent('${encodeURIComponent(msg.content)}'))" class="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-500 hover:text-green-500 transition-all" title="Copiar al Portapapeles">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                feed.appendChild(row);
+            });
+            
+            lucide.createIcons();
+            scrollChatToBottom();
+            updateConversationListUI();
+        }
+
+        // Mensaje de bienvenida adaptado
+        function sendSystemWelcomeMessage() {
+            appendMessage('bot', `## ¡Hola, estudiante de Segundo "H"! 🏫👋\n\nEste es tu **Asistente Oficial de Informática del Colegio Sagrado Corazón**. Estoy aquí para darte soporte paso a paso con tus guías, ejercicios, diagramas de flujo y proyectos prácticos.\n\n### ¿En qué puedo apoyarte hoy?\n- **Ejercicios de código:** Lógica, pseudocódigo (PSeInt), diagramas y fundamentos en C++ o Python.\n- **Soporte de Ofimática:** Fórmulas de Microsoft Excel (` + "`SI Anidado`" + `, ` + "`BUSCARV`" + `) y relaciones en bases de datos Access.\n- **Hardware y Redes:** Componentes del computador, cableado estructurado e IPs.\n- **Ilustración IA:** Pulsa el botón de la imagen de abajo si necesitas un gráfico representativo de algún hardware o topología.\n\n*¡Selecciona un tutor especializado en la barra lateral para afinar las respuestas a tu materia actual!*`);
+        }
+
+        function scrollChatToBottom() {
+            const feed = document.getElementById('chatFeed');
+            feed.scrollTo({ top: feed.scrollHeight, behavior: 'smooth' });
+        }
+
+        // Aplicar la personalización manual de prompt
+        function applyCustomSettings() {
+            const customName = document.getElementById('customPersonaName').value.trim() || "Mi Tutor";
+            const customSys = document.getElementById('customSystemPrompt').value.trim() || "Eres un tutor de informática.";
+            
+            botPersonas.custom.name = customName;
+            botPersonas.custom.systemPrompt = customSys;
+            
+            initializePersonasUI();
+            switchPersona('custom');
+            
+            showToast("¡Tutor de informática personalizado activado!", "success");
+        }
+
+        function autoExpandTextarea(element) {
+            element.style.height = 'auto';
+            element.style.height = (element.scrollHeight) + 'px';
+        }
+
+        // Alternar el modo de imagen
+        function toggleImageMode() {
+            isImageMode = !isImageMode;
+            const btn = document.getElementById('imageModeBtn');
+            const indicator = document.getElementById('imageIndicator');
+            const badge = document.getElementById('modeBadge');
+            const input = document.getElementById('chatInput');
+            
+            if (isImageMode) {
+                btn.classList.add('bg-amber-500/10', 'text-amber-500');
+                indicator.classList.remove('hidden');
+                badge.textContent = "Modo Gráficos e Ilustraciones";
+                badge.className = "px-2 py-0.5 rounded-full bg-amber-500/10 dark:bg-amber-950/20 text-amber-500 font-medium border border-amber-500/20";
+                input.placeholder = "Describe el hardware o diagrama que necesitas representar gráficamente...";
+                showToast("Modo Dibujante de Hardware activado", "info");
+            } else {
+                btn.classList.remove('bg-amber-500/10', 'text-amber-500');
+                indicator.classList.add('hidden');
+                badge.textContent = "Modo Tareas / Explicar";
+                badge.className = "px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-medium border border-slate-200 dark:border-slate-800";
+                input.placeholder = "Describe tu tarea, pega el enunciado o pide un ejemplo de código...";
+            }
+        }
+
+        // Transcriptor STT en español
+        function initSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                document.getElementById('micBtn').style.display = 'none';
+                return;
+            }
+            
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.lang = 'es-EC'; // Configurado para Ecuador (Ecuatoriano/Local)
+            recognition.interimResults = false;
+            
+            recognition.onstart = function() {
+                isSpeechListening = true;
+                const mic = document.getElementById('micBtn');
+                mic.classList.add('bg-rose-500/15', 'text-rose-500', 'animate-pulse');
+                showToast("Habla ahora, te estoy escuchando...", "info");
+            };
+            
+            recognition.onresult = function(event) {
+                const speechResult = event.results[0][0].transcript;
+                document.getElementById('chatInput').value = speechResult;
+                showToast("Pregunta dictada correctamente", "success");
+            };
+            
+            recognition.onerror = function(event) {
+                console.error("STT Error: " + event.error);
+                showToast("No pudimos captar tu voz claramente", "warning");
+                stopSpeechListening();
+            };
+            
+            recognition.onend = function() {
+                stopSpeechListening();
+            };
+        }
+
+        function toggleSpeechToText() {
+            if (!recognition) return;
+            if (isSpeechListening) {
+                recognition.stop();
+            } else {
+                recognition.start();
+            }
+        }
+
+        function stopSpeechListening() {
+            isSpeechListening = false;
+            const mic = document.getElementById('micBtn');
+            mic.classList.remove('bg-rose-500/15', 'text-rose-500', 'animate-pulse');
+        }
+
+        // Notificaciones Toast personalizadas
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            let bgClass = "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800";
+            let icon = "info";
+            let iconColor = "text-amber-500";
+            
+            if (type === "success") {
+                bgClass = "bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-emerald-400";
+                icon = "check-circle";
+                iconColor = "text-emerald-500";
+            } else if (type === "error") {
+                bgClass = "bg-rose-500/10 border-rose-500/20 text-rose-600 dark:text-rose-400";
+                icon = "x-circle";
+                iconColor = "text-rose-500";
+            } else if (type === "warning") {
+                bgClass = "bg-amber-500/10 border-amber-500/20 text-amber-600 dark:text-amber-400";
+                icon = "alert-triangle";
+                iconColor = "text-amber-500";
+            }
+
+            toast.className = `flex items-center gap-3 p-3.5 rounded-xl border ${bgClass} shadow-lg transition-all duration-300 transform translate-y-2 opacity-0 select-none`;
+            toast.innerHTML = `
+                <i data-lucide="${icon}" class="w-5 h-5 ${iconColor} flex-shrink-0"></i>
+                <span class="text-xs font-semibold">${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Copiar texto de forma segura
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast("¡Contenido copiado! Listo para tu tarea", "success");
+            } catch (err) {
+                showToast("Fallo al copiar contenido.", "error");
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        function focusApiKey() {
+            toggleSidebar(true);
+            document.getElementById('customPromptSettings').removeAttribute('open');
+            document.querySelector('details').setAttribute('open', 'true');
+            document.getElementById('customApiKey').focus();
+        }
+
+        // Crear una nueva consulta de tarea
+        function newConversation() {
+            conversationId = 'thread-' + Date.now();
+            conversationHistory[conversationId] = [];
+            sendSystemWelcomeMessage();
+            renderChatFeed();
+            showToast("Nueva sesión de estudio creada", "success");
+        }
+
+        // Actualizar UI del historial de consultas
+        function updateConversationListUI() {
+            const container = document.getElementById('conversationList');
+            container.innerHTML = '';
+            
+            Object.keys(conversationHistory).forEach(id => {
+                const list = conversationHistory[id];
+                if (!list || list.length === 0) return;
+                
+                const firstUserTurn = list.find(m => m.role === 'user');
+                let title = firstUserTurn ? firstUserTurn.content.slice(0, 24) + '...' : "Consulta sin título";
+                
+                const btn = document.createElement('div');
+                btn.className = `group flex items-center justify-between p-2 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
+                    id === conversationId 
+                        ? 'bg-blue-900/10 text-blue-900 dark:text-amber-500 border-l-2 border-amber-500 pl-1.5' 
+                        : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800'
+                }`;
+                
+                btn.innerHTML = `
+                    <div class="flex items-center gap-1.5 min-w-0 flex-1" onclick="switchConversation('${id}')">
+                        <i data-lucide="message-square" class="w-3.5 h-3.5 flex-shrink-0"></i>
+                        <span class="truncate pr-1">${title}</span>
+                    </div>
+                    <button onclick="deleteConversation(event, '${id}')" class="p-1 hover:text-rose-500 rounded opacity-0 group-hover:opacity-100 transition-opacity" title="Eliminar consulta">
+                        <i data-lucide="x" class="w-3 h-3"></i>
+                    </button>
+                `;
+                container.appendChild(btn);
+            });
+            lucide.createIcons();
+        }
+
+        function switchConversation(id) {
+            conversationId = id;
+            renderChatFeed();
+            showToast("Cargando consulta seleccionada", "info");
+        }
+
+        function deleteConversation(event, id) {
+            event.stopPropagation();
+            delete conversationHistory[id];
+            
+            if (conversationId === id) {
+                const remaining = Object.keys(conversationHistory);
+                if (remaining.length > 0) {
+                    conversationId = remaining[0];
+                } else {
+                    newConversation();
+                    return;
+                }
+            }
+            
+            renderChatFeed();
+            saveToLocalStorage();
+            showToast("Consulta eliminada correctamente", "warning");
+        }
+
+        function clearHistory() {
+            conversationHistory = {};
+            newConversation();
+            saveToLocalStorage();
+            showToast("Historial escolar vaciado con éxito.", "warning");
+        }
+
+        // Persistencia local
+        function saveToLocalStorage() {
+            localStorage.setItem('sagrado_2h_conversations', JSON.stringify(conversationHistory));
+            localStorage.setItem('sagrado_2h_active_thread', conversationId);
+        }
+
+        function loadFromLocalStorage() {
+            const data = localStorage.getItem('sagrado_2h_conversations');
+            const active = localStorage.getItem('sagrado_2h_active_thread');
+            if (data) {
+                try {
+                    conversationHistory = JSON.parse(data);
+                    if (active && conversationHistory[active]) {
+                        conversationId = active;
+                    } else {
+                        conversationId = Object.keys(conversationHistory)[0] || 'default';
+                    }
+                } catch (e) {
+                    console.error("Fallo al decodificar LocalStorage: ", e);
+                }
+            }
+        }
+
+        // Exportar a JSON
+        function exportChat() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(conversationHistory[conversationId], null, 2));
+            const dlAnchorElem = document.createElement('a');
+            dlAnchorElem.setAttribute("href", dataStr);
+            dlAnchorElem.setAttribute("download", `tarea-informatica-2doH-${conversationId}.json`);
+            dlAnchorElem.click();
+            showToast("Descarga de archivo JSON iniciada", "success");
+        }
+
+        // Gestión de Temas
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+        } else {
+            document.documentElement.classList.add('dark');
+        }
+
+        function toggleSidebar(forceOpen = false) {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            if (sidebar.classList.contains('-translate-x-full') || forceOpen) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // Atajos de teclado para facilitar escritura rápida
+        document.getElementById('chatInput').addEventListener('keydown', function(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                handleSendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
